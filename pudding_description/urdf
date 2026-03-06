@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<robot name="my_robot">
+
+  <!-- BASE -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/base_link.stl"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <!-- LEFT WHEEL -->
+  <link name="left_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/left_wheel.stl"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.15 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- RIGHT WHEEL -->
+  <link name="right_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/right_wheel.stl"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.15 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- FRONT CASTER -->
+  <link name="front_caster">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/front_caster.stl"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster"/>
+    <origin xyz="0.25 0 0"/>
+  </joint>
+
+  <!-- BACK CASTER -->
+  <link name="back_caster">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/back_caster.stl"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="back_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="back_caster"/>
+    <origin xyz="-0.25 0 0"/>
+  </joint>
+
+  <!-- CAMERA -->
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/camera.stl"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.1 0 0.15"/>
+  </joint>
+
+  <!-- LIDAR -->
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/lidar.stl"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 0 0.2"/>
+  </joint>
+
+</robot>

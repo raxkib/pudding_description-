@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<robot name="my_robot">
+
+  <!-- MATERIALS -->
+  <material name="orange">
+    <color rgba="1 0.55 0 1"/>
+  </material>
+
+  <material name="black">
+    <color rgba="0.05 0.05 0.05 1"/>
+  </material>
+
+  <material name="blue">
+    <color rgba="0.1 0.4 1 1"/>
+  </material>
+
+  <!-- BASE -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/base_link.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <!-- LEFT WHEEL -->
+  <link name="left_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/left_wheel.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0.078 0.075 0.03" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- RIGHT WHEEL -->
+  <link name="right_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/right_wheel.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0.078 -0.075 0.03" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- FRONT CASTER -->
+  <link name="front_caster">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/front_caster.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster"/>
+    <origin xyz="0.15 0 0.0074"/>
+  </joint>
+
+  <!-- BACK CASTER -->
+  <link name="back_caster">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/back_caster.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+
+  <joint name="back_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="back_caster"/>
+    <origin xyz="-0.0001 0 0.0074"/>
+  </joint>
+
+  <!-- CAMERA -->
+  <link name="camera_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/camera.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.15 0 0.06"/>
+  </joint>
+
+  <!-- LIDAR -->
+  <link name="lidar_link">
+    <visual>
+      <geometry>
+        <mesh filename="file:///home/rxakib/pudding_description/meshes/lidar.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="blue"/>
+    </visual>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.0279 0 0.088"/>
+  </joint>
+
+</robot>
